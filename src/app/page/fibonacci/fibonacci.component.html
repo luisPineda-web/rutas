@@ -1,0 +1,71 @@
+<p>fibonacci works!</p>
+
+<div class="fibonacci-container">
+  <h1>🔢 Generador de Secuencia Fibonacci</h1>
+  
+  <div class="input-section">
+    <label for="numero">¿Cuántos números de Fibonacci quieres ver?</label>
+    <div class="input-group">
+      <input 
+        type="number" 
+        id="numero"
+        [(ngModel)]="numeroIngresado" 
+        min="1" 
+        max="50"
+        placeholder="Ej: 10"
+        (keyup.enter)="generarFibonacci()"
+      >
+      <button (click)="generarFibonacci()" class="btn-primary">
+        Generar Secuencia
+      </button>
+      <button (click)="generarFibonacciRecursivo()" class="btn-secondary">
+        Usar Recursión
+      </button>
+    </div>
+    
+    <small class="hint">* Máximo recomendado: 50 números</small>
+  </div>
+
+  <!-- Mensaje de error -->
+  @if (errorMessage) {
+    <div class="error-message">
+      ⚠️ {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Resultados -->
+  @if (secuencia.length > 0) {
+    <div class="results-section">
+      <h2>Resultado:</h2>
+      
+      <div class="sequence-display">
+        @for (numero of secuencia; track numero; let i = $index) {
+          <div class="number-card" [class.highlight]="i === secuencia.length - 1">
+            <span class="position">{{ i + 1 }}</span>
+            <span class="number">{{ numero }}</span>
+          </div>
+        }
+      </div>
+
+      <!-- Información adicional -->
+      <div class="info-panel">
+        <h3>📊 Información de la secuencia:</h3>
+        <ul>
+          <li><strong>Total de números:</strong> {{ secuencia.length }}</li>
+          <li><strong>Último número:</strong> {{ secuencia[secuencia.length - 1] }}</li>
+          <li><strong>Número áureo (aproximado):</strong> {{ calcularNumeroAureo() | number:'1.6-6' }}</li>
+        </ul>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="action-buttons">
+        <button (click)="generarFibonacci()" class="btn-outline">
+          🔄 Regenerar
+        </button>
+        <button (click)="secuencia = []" class="btn-outline">
+          🧹 Limpiar
+        </button>
+      </div>
+    </div>
+  }
+</div>
