@@ -4,17 +4,15 @@ import { Routes } from '@angular/router';
 import {CounterPageComponent} from './page/Counter/counter';
 import { DragonballPageComponent} from './page/DragonBall/dragonBall';
 import { FibonacciComponent } from './page/fibonacci/fibonacci.component';
+import { LuisComponent } from './page/luis/luis';
+//FibonacciComponent
 
 export const routes: Routes = [
 
-{ path: '', component: CounterPageComponent },
-    {
-    path: 'hero',
-    component: DragonballPageComponent,
-  },
+
 
    {
-    path: '',
+    path: 'Contador',
     component: CounterPageComponent,
   },
   {
@@ -22,14 +20,18 @@ export const routes: Routes = [
     component: DragonballPageComponent,
   },
 
-  {
+  /*{
     path:'**',
     redirectTo:'hero',
 
-  },
+  },*/
   {
     path:'Fibonacci',
     component:FibonacciComponent,
+  },
+  {
+    path:'luiss',
+    component:LuisComponent,
   },
 
 

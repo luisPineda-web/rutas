@@ -6,8 +6,7 @@ import { FormsModule } from '@angular/forms';
   //selector: 'app-fibonacci',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './fibonacci.component.html',
-  styleUrls: ['./fibonacci.component.css']
+  templateUrl: './fibonacci.component.html'
 })
 export class FibonacciComponent {
   numeroIngresado: number = 10; // Valor por defecto
